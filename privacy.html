@@ -14,7 +14,7 @@
 </header>
 
 <h1>Privacy Policy</h1>
-<p class="muted">Last updated: 10 December 2026</p>
+<p class="muted">Last updated: 10 December 2026 (Import from Photos added)</p>
 
 <p>CarDex is an app for photographing cars you spot and collecting them as cards. This policy explains what we collect, why, who can see it, and the choices you have. In short: we collect only what the app needs to work, we never sell your data, and there are no ads, analytics or tracking.</p>
 
@@ -28,6 +28,7 @@
   <tr><td><strong>Car photos</strong> you add</td><td>They are the cards in your collection.</td></tr>
   <tr><td><strong>Spot details</strong>: make, model, year, colour, body type, rarity, notes, photo framing, the time of the spot, and whether it is public</td><td>To show your cards and your Dex progress.</td></tr>
   <tr><td><strong>Location</strong> of a spot (only if you allow location access, or if a photo you pick contains one)</td><td>To tag where you spotted a car, and to show cars spotted near you.</td></tr>
+  <tr><td><strong>Photos you choose to import</strong> (optional)</td><td>To suggest which car each one shows; see Import from Photos below.</td></tr>
   <tr><td><strong>Reports and blocks</strong> you make</td><td>To review reported content and to hide people you block.</td></tr>
 </table>
 <p>We do <strong>not</strong> collect contacts, advertising identifiers, browsing history, health, financial or any other data, and the app contains no advertising, analytics or tracking code.</p>
@@ -37,6 +38,16 @@
   <li>When you pick a photo from your library, the app reads its date and location <em>on your device</em> to fill in the form. Before a photo is uploaded, it is re-encoded so that its metadata (such as GPS position, camera model and original timestamp) is removed.</li>
   <li>Location is only used while you are using the app (“when in use”). We do not track your location in the background.</li>
   <li>You can leave out the location of any spot.</li>
+</ul>
+
+<h3>Import from Photos (optional)</h3>
+<p>If you choose to use Import from Photos, and only after you agree to it in the app:</p>
+<ul>
+  <li>The app asks for access to your photo library and looks for photos of cars <em>on your device</em>, using Apple’s built-in image recognition. Photos without cars never leave your phone.</li>
+  <li>Each photo that seems to show a car is shrunk, stripped of its location and other metadata, and sent through our servers to an AI service, currently <strong>Anthropic (Claude)</strong>, to identify the make and model. We don’t store these copies. Under its commercial terms the AI service does not use them to train its models, and keeps them only for a limited period under its own data-retention policy.</li>
+  <li>The date and location of the original photo are read on your device and saved only with the spots you choose to add.</li>
+  <li>Nothing is added to your collection until you review and confirm the suggestions. Imported spots are private unless you choose to share them.</li>
+  <li>To prevent abuse, we count how many photos each account identifies per day.</li>
 </ul>
 
 <h2>Who can see your data</h2>
@@ -51,6 +62,8 @@
 <p>We use a small number of providers to run the app. They process data only on our behalf:</p>
 <ul>
   <li><strong>Supabase</strong>: hosts the database, account sign-in and photo storage.</li>
+  <li><strong>Anthropic</strong>: identifies cars in photos, only when you use Import from Photos.</li>
+  <li><strong>Resend</strong>: sends moderation alerts to us when content is reported.</li>
   <li><strong>Map tile provider</strong>: when you view a map, your device downloads map images directly from the tile provider, which receives your IP address and the area being viewed, as for any web request.</li>
   <li><strong>Apple</strong>: distributes the app through the App Store under Apple’s own privacy policy.</li>
 </ul>
