@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CarDex</title>
+<!-- GitHub Pages serves this page for any path it has no file for, so it is
+     also the landing page of profile links (/cardex-site/u/<user id>) for
+     people without CarDex. With CarDex installed, iOS opens those links in the
+     app and this page never loads. Paths here are absolute: this page is
+     served at any depth. -->
+<link rel="stylesheet" href="/cardex-site/style.css">
+<style>
+  .actions { display: flex; flex-direction: column; gap: 12px; margin: 28px 0; max-width: 340px; }
+  .button { display: block; text-align: center; padding: 14px 18px; border-radius: 14px;
+            font-weight: 700; text-decoration: none; }
+  .primary { background: var(--accent); color: #fff; }
+  .secondary { border: 1px solid var(--rule); color: var(--text); }
+  .profile-only { display: none; }
+  .is-profile .profile-only { display: block; }
+  .is-profile .missing-only { display: none; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <a href="/cardex-site/">CARDE<span>X</span></a>
+  <nav><a href="/cardex-site/privacy.html">Privacy</a><a href="/cardex-site/terms.html">Terms</a><a href="/cardex-site/">Support</a></nav>
+</header>
+
+<h1 class="profile-only">A spotter wants you on CarDex</h1>
+<p class="profile-only">CarDex turns the cars you spot on the street into collectible cards. Get the app to see their collection and follow them.</p>
+
+<h1 class="missing-only">Page not found</h1>
+<p class="missing-only">There’s nothing here. Try the <a href="/cardex-site/">CarDex home page</a>.</p>
+
+<div class="actions profile-only">
+  <a class="button primary" id="store" href="https://apps.apple.com/app/id6845603641">Get CarDex on the App Store</a>
+  <a class="button secondary" id="open" href="cardex://">I have CarDex: open the profile</a>
+</div>
+</main>
+<script>
+  // /cardex-site/u/<user id>: send people without the app to the App Store.
+  var m = location.pathname.match(
+    /^\/cardex-site\/u\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\/?$/i);
+  if (m) {
+    document.documentElement.className = 'is-profile';
+    document.title = 'CarDex · Spotter profile';
+    document.getElementById('open').href = 'cardex://u/' + m[1].toLowerCase();
+    // Long enough to tap "open the profile" if the link was typed or pasted
+    // (iOS only opens universal links from a tap or a scan).
+    setTimeout(function () {
+      location.replace(document.getElementById('store').href);
+    }, 1500);
+  }
+</script>
+</body>
+</html>
