@@ -19,6 +19,9 @@
   .profile-only { display: none; }
   .is-profile .profile-only { display: block; }
   .is-profile .missing-only { display: none; }
+  .invite-only { display: none; }
+  .is-invite .invite-only, .is-invite .invite-actions { display: block; }
+  .is-invite .missing-only { display: none; }
 </style>
 </head>
 <body>
@@ -34,7 +37,10 @@
 <h1 class="missing-only">Page not found</h1>
 <p class="missing-only">There’s nothing here. Try the <a href="/cardex-site/">CarDex home page</a>.</p>
 
-<div class="actions profile-only">
+<h1 class="invite-only">You're invited to a CarDex community</h1>
+<p class="invite-only">CarDex turns the cars you spot on the street into collectible cards. Get the app to join the community and see what its members are spotting.</p>
+
+<div class="actions profile-only invite-actions">
   <a class="button primary" id="store" href="https://apps.apple.com/app/id6845603641">Get CarDex on the App Store</a>
   <a class="button secondary" id="open" href="cardex://">I have CarDex: open the profile</a>
 </div>
@@ -49,6 +55,17 @@
     document.getElementById('open').href = 'cardex://u/' + m[1].toLowerCase();
     // Long enough to tap "open the profile" if the link was typed or pasted
     // (iOS only opens universal links from a tap or a scan).
+    setTimeout(function () {
+      location.replace(document.getElementById('store').href);
+    }, 1500);
+  }
+  // /cardex-site/c/<invite code>: a community invite, same idea.
+  var c = location.pathname.match(/^\/cardex-site\/c\/([0-9a-f]{10})\/?$/i);
+  if (c) {
+    document.documentElement.className = 'is-invite';
+    document.title = 'CarDex · Community invite';
+    document.getElementById('open').href = 'cardex://c/' + c[1].toUpperCase();
+    document.getElementById('open').textContent = 'I have CarDex: open the invite';
     setTimeout(function () {
       location.replace(document.getElementById('store').href);
     }, 1500);
